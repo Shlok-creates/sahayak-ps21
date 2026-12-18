@@ -1,0 +1,152 @@
+=== TABLE ROW COUNTS (ALL TABLES) ===
+courses: 54
+classes: 15
+divisions: 6
+year_levels: N/A ((psycopg2.errors.UndefinedTable) relation "year_levels" does not exist)
+users: 40
+syllabus_units: 2
+learning_objectives: 0
+questions: 23
+uploads: 10
+parent_sections: 10
+chunks: 23
+papers: 11
+paper_items: 55
+exported_paper_hashes: 11
+policy_acceptances: 25
+past_papers: 0
+risk_register: 0
+audit_log: 250
+security_alerts: 19
+prompt_hash_log: 33
+ask_log: 5
+chat_messages: 10
+
+=== USERS TABLE (ALL ROWS) ===
+user id=50cfabcc-a7e5-4e61-af9c-137559448484 | username=stage2_admin | role=admin | inst=PS21 Test Institute | active=True | created_at=2026-12-18 12:31:05.071712+00:00
+user id=322923d0-574b-45d6-98ed-6d64364623d9 | username=stage2_super | role=super_admin | inst=PS21 Test Institute | active=True | created_at=2026-12-18 12:31:05.071712+00:00
+user id=1e33fdb2-178e-449b-b0f8-8aeec1a1bace | username=sa_pw_e13e79 | role=super_admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:36:39.335733+00:00
+user id=c9cd01b2-4b01-426d-bfe8-53a9450411dd | username=teacher_5acb8f@sahayak.edu | role=admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:36:50.047467+00:00
+user id=ef89acdb-6602-4e99-9bdb-abdf0da84227 | username=sa_pw_700a10 | role=super_admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:42:51.239930+00:00
+user id=0893dccd-0f08-4a12-b5f3-42a72178d450 | username=teacher_b76ffa@sahayak.edu | role=admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:42:57.502528+00:00
+user id=35095e62-9640-45ee-a1c7-471ab297f273 | username=sa_pw_03a57e | role=super_admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:44:51.136302+00:00
+user id=50bc07ec-d31a-4363-8ab5-b682b94ccb1b | username=teacher_b198f1@sahayak.edu | role=admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:44:56.911434+00:00
+user id=33feff78-e85d-40e5-8312-2b7d76802021 | username=sa_pw_e2fa15 | role=super_admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:46:19.265907+00:00
+user id=374aca9d-b0e7-48f9-9f89-1bc7f8aeaf85 | username=teacher_719bee@sahayak.edu | role=admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:46:24.655379+00:00
+user id=ded3bf73-b3b4-4595-8027-7dbce5979a26 | username=sa_pw_410768 | role=super_admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:47:25.087189+00:00
+user id=906f0077-2947-445a-bc26-edaa289880f7 | username=teacher_a7d865@sahayak.edu | role=admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:47:30.603609+00:00
+user id=1d947ce0-d2f1-4355-8eb6-3d80392b8ddd | username=sa_pw_d03590 | role=super_admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:49:20.747579+00:00
+user id=86dd47a8-9ba2-4975-b44f-2ebce5102b63 | username=teacher_909507@sahayak.edu | role=admin | inst=Sahayak Test Institute | active=True | created_at=2026-12-18 14:49:27.236715+00:00
+user id=c7eac1d6-8231-4a57-a40d-72b27927e198 | username=iamshloksingh@gmail.com | role=admin | inst=B.K.Birla College | active=True | created_at=2026-12-18 15:20:56.235524+00:00
+user id=2db2302e-99e8-4ac1-b6f5-06f2ae7dfff5 | username=adm_fix_5a8de0@sahayak.edu | role=admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 16:56:17.521222+00:00
+user id=c469c338-3bd8-480c-8053-4a82ee73a999 | username=sa_fix_5a8de0@sahayak.edu | role=super_admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 16:56:19.626118+00:00
+user id=49347a15-fd3a-43b1-b8dc-fd9a14e6d63f | username=adm_fix_056c82@sahayak.edu | role=admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 16:57:37.026481+00:00
+user id=1003a608-f439-4baf-afb4-6143ce05e3c7 | username=sa_fix_056c82@sahayak.edu | role=super_admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 16:57:39.649450+00:00
+user id=a748f4f3-74f7-412e-911f-b380fbf3ba3e | username=adm_fix_9d44dd@sahayak.edu | role=admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 16:58:27.480828+00:00
+user id=d4cea669-16d8-4174-a31f-5a1b72bde3bd | username=sa_fix_9d44dd@sahayak.edu | role=super_admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 16:58:29.452884+00:00
+user id=56cb2473-2ac4-411f-9aad-0ffb3b78bfe8 | username=adm_fix_b813f4@sahayak.edu | role=admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 16:59:19.237266+00:00
+user id=b2a9f38d-87ee-4aa5-a232-dc16c5691c8a | username=sa_fix_b813f4@sahayak.edu | role=super_admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 16:59:21.418969+00:00
+user id=77a870fb-2a48-4e07-8b19-51ac21b7fa6b | username=adm_fix_82dd35@sahayak.edu | role=admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 17:00:06.016291+00:00
+user id=2609055d-792c-40ee-b102-1185eba5ad6d | username=sa_fix_82dd35@sahayak.edu | role=super_admin | inst=Sahayak Test College | active=True | created_at=2026-12-18 17:00:08.217549+00:00
+user id=dc94603e-fc99-4e78-a0df-4fd57c9b8a97 | username=6090875@bkbck.edu.in | role=super_admin | inst=Pandu college | active=True | created_at=2026-12-18 18:32:12.076767+00:00
+user id=fafd72d5-3b73-449b-a15f-189b511a4351 | username=verify_adm_adaa1e@sahayak.edu | role=admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 18:56:27.664875+00:00
+user id=4357167d-52c1-4f1d-9d05-6ed3f4758201 | username=verify_sa_adaa1e@sahayak.edu | role=super_admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 18:56:31.340305+00:00
+user id=06251233-ba83-4413-b29c-dac8addcd10d | username=verify_adm_f768cb@sahayak.edu | role=admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 18:58:02.234961+00:00
+user id=6553c630-4849-4e0e-8c89-750dcec3b5dc | username=verify_sa_f768cb@sahayak.edu | role=super_admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 18:58:06.364120+00:00
+user id=49d374b7-d57c-4c98-82c2-5d51b1eba58e | username=verify_adm_cff23d@sahayak.edu | role=admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 18:58:53.222297+00:00
+user id=b157cf35-595d-4f42-bb33-c74d88519c1e | username=verify_sa_cff23d@sahayak.edu | role=super_admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 18:58:56.896131+00:00
+user id=588ee530-9825-4238-898c-0f219beab754 | username=verify_adm_608753@sahayak.edu | role=admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 18:59:44.621812+00:00
+user id=e6eee820-4bbd-4775-a6c3-59efc327ab9f | username=verify_sa_608753@sahayak.edu | role=super_admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 18:59:48.716416+00:00
+user id=eb311e13-90c7-4646-9ac6-0f2e6860517d | username=verify_adm_23578c@sahayak.edu | role=admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 19:01:11.793246+00:00
+user id=79716cc7-d4f4-486d-a718-0f9a4f14dca8 | username=verify_sa_23578c@sahayak.edu | role=super_admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 19:01:15.698484+00:00
+user id=947f5692-06e1-4c05-82e1-edec4aad28d3 | username=verify_adm_2cd9c3@sahayak.edu | role=admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 19:02:18.293261+00:00
+user id=8b917df0-1d31-4cd7-bb09-d550f9b788c3 | username=verify_sa_2cd9c3@sahayak.edu | role=super_admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 19:02:22.212343+00:00
+user id=81889a93-2060-45ce-bc2d-56a49e9e2100 | username=verify_adm_d1566a@sahayak.edu | role=admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 19:08:03.833958+00:00
+user id=339c0c49-8a00-4ed4-9293-074f324e6373 | username=verify_sa_d1566a@sahayak.edu | role=super_admin | inst=Reject Check Institute | active=True | created_at=2026-12-18 19:08:07.877707+00:00
+
+=== PAPERS TABLE (ALL ROWS) ===
+paper id=11f0c193-5756-4b26-8226-ef364b5ee237 | title='Sahayak Physics Exam' | status=rejected | class='Class 12' | subject='B.A. (Bachelor of Arts)' | created_by=teacher_b76ffa@sahayak.edu | created_at=2026-12-18 14:43:44.950819+00:00
+paper id=3d0a90cd-5b3e-4ba2-8d63-e7192120ea4e | title='Sahayak Physics Exam' | status=rejected | class='Class 12' | subject='B.A. (Bachelor of Arts)' | created_by=teacher_719bee@sahayak.edu | created_at=2026-12-18 14:46:37.946727+00:00
+paper id=a2780509-3029-481b-ab56-1bb688a1f7b2 | title='Sahayak Physics Exam' | status=rejected | class='Class 12' | subject='B.A. (Bachelor of Arts)' | created_by=teacher_a7d865@sahayak.edu | created_at=2026-12-18 14:47:43.784580+00:00
+paper id=2aab45c5-236c-44c4-b1e3-38b264d19f4b | title='Sahayak Physics Exam' | status=rejected | class='Class 12' | subject='B.A. (Bachelor of Arts)' | created_by=teacher_909507@sahayak.edu | created_at=2026-12-18 14:49:41.559398+00:00
+paper id=2847b208-2896-40c4-975b-8704e416579b | title='Reject Check adaa1e' | status=rejected | class='Class 12' | subject='Physics' | created_by=verify_adm_adaa1e@sahayak.edu | created_at=2026-12-18 18:56:38.590045+00:00
+paper id=90fd62b7-5f22-47c3-b4f0-7382447bd570 | title='Reject Check f768cb' | status=rejected | class='Class 12' | subject='Physics' | created_by=verify_adm_f768cb@sahayak.edu | created_at=2026-12-18 18:58:15.000109+00:00
+paper id=a763d6ee-9663-409f-a2a2-1dbe51f3b951 | title='Reject Check cff23d' | status=rejected | class='Class 12' | subject='Physics' | created_by=verify_adm_cff23d@sahayak.edu | created_at=2026-12-18 18:59:05.959048+00:00
+paper id=6e38ffa7-c03e-4914-a63e-8d36ce77c6f6 | title='Reject Check 608753' | status=rejected | class='Class 12' | subject='Physics' | created_by=verify_adm_608753@sahayak.edu | created_at=2026-12-18 18:59:59.165294+00:00
+paper id=0fe08b62-e6cf-4420-b4a1-4d7a9a6a2e84 | title='Reject Check 23578c' | status=rejected | class='Class 12' | subject='Physics' | created_by=verify_adm_23578c@sahayak.edu | created_at=2026-12-18 19:01:24.433509+00:00
+paper id=8d9347b1-cbef-49d8-8442-177e60124139 | title='Reject Check 2cd9c3' | status=rejected | class='Class 12' | subject='Physics' | created_by=verify_adm_2cd9c3@sahayak.edu | created_at=2026-12-18 19:02:31.021888+00:00
+paper id=fb69003a-4697-49e9-96ea-97b1806d03aa | title='Reject Check d1566a' | status=rejected | class='Class 12' | subject='Physics' | created_by=verify_adm_d1566a@sahayak.edu | created_at=2026-12-18 19:08:15.273097+00:00
+
+=== PAPER_ITEMS (COUNTS PER PAPER) ===
+paper_id=0fe08b62-e6cf-4420-b4a1-4d7a9a6a2e84 | title='Reject Check 23578c' | items=5
+paper_id=8d9347b1-cbef-49d8-8442-177e60124139 | title='Reject Check 2cd9c3' | items=5
+paper_id=6e38ffa7-c03e-4914-a63e-8d36ce77c6f6 | title='Reject Check 608753' | items=5
+paper_id=2847b208-2896-40c4-975b-8704e416579b | title='Reject Check adaa1e' | items=5
+paper_id=a763d6ee-9663-409f-a2a2-1dbe51f3b951 | title='Reject Check cff23d' | items=5
+paper_id=fb69003a-4697-49e9-96ea-97b1806d03aa | title='Reject Check d1566a' | items=5
+paper_id=90fd62b7-5f22-47c3-b4f0-7382447bd570 | title='Reject Check f768cb' | items=5
+paper_id=3d0a90cd-5b3e-4ba2-8d63-e7192120ea4e | title='Sahayak Physics Exam' | items=5
+paper_id=2aab45c5-236c-44c4-b1e3-38b264d19f4b | title='Sahayak Physics Exam' | items=5
+paper_id=11f0c193-5756-4b26-8226-ef364b5ee237 | title='Sahayak Physics Exam' | items=5
+paper_id=a2780509-3029-481b-ab56-1bb688a1f7b2 | title='Sahayak Physics Exam' | items=5
+
+=== EXPORTED_PAPER_HASHES (ALL ROWS) ===
+hash id=45a2d5df-d8e5-42c3-90d9-1b7df6ef1074 | paper_id=11f0c193-5756-4b26-8226-ef364b5ee237 | title='Sahayak Physics Exam' | type=draft | file='Sahayak_Physics_Exam_draft.pdf' | final=False | created_at=2026-12-18 14:43:50.513084+00:00
+hash id=f30f38bf-b598-40a3-88ea-e718f7a5f076 | paper_id=3d0a90cd-5b3e-4ba2-8d63-e7192120ea4e | title='Sahayak Physics Exam' | type=draft | file='Sahayak_Physics_Exam_draft.pdf' | final=False | created_at=2026-12-18 14:46:42.904185+00:00
+hash id=b6af8e23-2e84-4bba-bee8-6b35d39d931f | paper_id=a2780509-3029-481b-ab56-1bb688a1f7b2 | title='Sahayak Physics Exam' | type=draft | file='Sahayak_Physics_Exam_draft.pdf' | final=False | created_at=2026-12-18 14:47:48.750715+00:00
+hash id=98be1430-1c2b-4c6b-b94a-6f186c136498 | paper_id=2aab45c5-236c-44c4-b1e3-38b264d19f4b | title='Sahayak Physics Exam' | type=draft | file='Sahayak_Physics_Exam_draft.pdf' | final=False | created_at=2026-12-18 14:49:47.115019+00:00
+hash id=2b2ecb11-61e4-4406-8da7-a3dd4605fa23 | paper_id=2847b208-2896-40c4-975b-8704e416579b | title='Reject Check adaa1e' | type=draft | file='Reject_Check_adaa1e_draft.pdf' | final=False | created_at=2026-12-18 18:56:42.736131+00:00
+hash id=6f1624b7-5e87-48bb-8150-5d1bbcc9b6c2 | paper_id=90fd62b7-5f22-47c3-b4f0-7382447bd570 | title='Reject Check f768cb' | type=draft | file='Reject_Check_f768cb_draft.pdf' | final=False | created_at=2026-12-18 18:58:19.208695+00:00
+hash id=de2e2864-337c-4dbd-b6d0-e344a5039946 | paper_id=a763d6ee-9663-409f-a2a2-1dbe51f3b951 | title='Reject Check cff23d' | type=draft | file='Reject_Check_cff23d_draft.pdf' | final=False | created_at=2026-12-18 18:59:10.562775+00:00
+hash id=79d34242-d95d-4b73-b31a-d5fc75c89691 | paper_id=6e38ffa7-c03e-4914-a63e-8d36ce77c6f6 | title='Reject Check 608753' | type=draft | file='Reject_Check_608753_draft.pdf' | final=False | created_at=2026-12-18 19:00:05.370681+00:00
+hash id=41d649dc-55d3-4fd7-9923-9e0121c178c3 | paper_id=0fe08b62-e6cf-4420-b4a1-4d7a9a6a2e84 | title='Reject Check 23578c' | type=draft | file='Reject_Check_23578c_draft.pdf' | final=False | created_at=2026-12-18 19:01:28.890399+00:00
+hash id=1a71ddea-e00e-4609-99c3-375d74ea56c5 | paper_id=8d9347b1-cbef-49d8-8442-177e60124139 | title='Reject Check 2cd9c3' | type=draft | file='Reject_Check_2cd9c3_draft.pdf' | final=False | created_at=2026-12-18 19:02:36.512545+00:00
+hash id=ce2b5b3f-2261-4140-8fef-a7f36bd217e0 | paper_id=fb69003a-4697-49e9-96ea-97b1806d03aa | title='Reject Check d1566a' | type=draft | file='Reject_Check_d1566a_draft.pdf' | final=False | created_at=2026-12-18 19:08:20.011022+00:00
+
+=== UPLOADS TABLE (ALL ROWS) ===
+upload id=a811c0b2-ee0c-400e-b251-633a0cd76cc8 | file='sample_mechanics.pdf' | kind=question_bank | class='Class 12' | subject='Physics' | unit='Mechanics' | rows=10 | by=teacher_5acb8f@sahayak.edu | created_at=2026-12-18 14:36:54.016888+00:00
+upload id=1f473d0e-7eac-4ea7-b2ad-064f7f60f4c1 | file='sample_mechanics.pdf' | kind=question_bank | class='Class 12' | subject='Physics' | unit='Mechanics' | rows=13 | by=teacher_b76ffa@sahayak.edu | created_at=2026-12-18 14:43:02.100734+00:00
+upload id=52503348-c612-48ea-83c1-a7b0b8999bc7 | file='sample_mechanics.pdf' | kind=question_bank | class='Class 12' | subject='Physics' | unit='Mechanics' | rows=13 | by=teacher_b198f1@sahayak.edu | created_at=2026-12-18 14:45:01.288523+00:00
+upload id=53d28d6c-06d6-4c37-99b1-de697c93eb8b | file='sample_mechanics.pdf' | kind=question_bank | class='Class 12' | subject='Physics' | unit='Mechanics' | rows=13 | by=teacher_719bee@sahayak.edu | created_at=2026-12-18 14:46:28.668504+00:00
+upload id=e8ac6b61-1467-4d04-b1ed-149196d936d6 | file='sample_mechanics.pdf' | kind=question_bank | class='Class 12' | subject='Physics' | unit='Mechanics' | rows=13 | by=teacher_a7d865@sahayak.edu | created_at=2026-12-18 14:47:34.578624+00:00
+upload id=4275f9ee-6335-4259-a5c3-03b3942ff9a1 | file='sample_mechanics.pdf' | kind=question_bank | class='Class 12' | subject='Physics' | unit='Mechanics' | rows=13 | by=teacher_909507@sahayak.edu | created_at=2026-12-18 14:49:32.318509+00:00
+upload id=2dca5d32-b4d7-43d9-8341-eef97801e6ef | file='fix_bank_5a8de0.pdf' | kind=question_bank | class='Class 12' | subject='Quantum Optics' | unit='1' | rows=5 | by=adm_fix_5a8de0@sahayak.edu | created_at=2026-12-18 16:56:26.561699+00:00
+upload id=ab41ce8c-05d6-4e00-8f94-822551895977 | file='fix_bank_056c82.pdf' | kind=question_bank | class='Class 12' | subject='Quantum Optics' | unit='1' | rows=5 | by=adm_fix_056c82@sahayak.edu | created_at=2026-12-18 16:57:48.192950+00:00
+upload id=be15fc72-18f7-4a3e-90c5-5d8e8bd86127 | file='fix_bank_b813f4.pdf' | kind=question_bank | class='Class 12' | subject='Quantum Optics' | unit='1' | rows=5 | by=adm_fix_b813f4@sahayak.edu | created_at=2026-12-18 16:59:33.381418+00:00
+upload id=9c045ad1-5265-42f9-ab55-8851dfcf7ff1 | file='fix_bank_82dd35.pdf' | kind=question_bank | class='Class 12' | subject='Quantum Optics' | unit='1' | rows=5 | by=adm_fix_82dd35@sahayak.edu | created_at=2026-12-18 17:00:17.580020+00:00
+
+=== SYLLABUS_UNITS + QUESTIONS SUMMARY ===
+question id=08a44e01-69a0-41ca-9c89-82b804f5c126 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=hard | by=teacher_5acb8f@sahayak.edu | text='Design an experiment to measure static friction coefficient '
+question id=bb5dfcae-f446-4d11-ad87-b715ee61b181 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=medium | by=teacher_5acb8f@sahayak.edu | text='Analyze energy conservation inside a vertical circular loop '
+question id=69cf740f-5f15-4e93-a642-9a11f526cf4d | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_5acb8f@sahayak.edu | text='Define inertia and state Newton first law of motion (d612fb-'
+question id=dc3b9249-7f63-4eb7-87f3-acfb58ef661d | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_5acb8f@sahayak.edu | text='List two examples of uniform circular motion (d612fb-e2).'
+question id=3bffb572-ec4f-4381-a87d-2e66d989e225 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_5acb8f@sahayak.edu | text='Calculate net acceleration of a 5 kg block pulled by 20 N fo'
+question id=5db01c2a-c03e-4a9f-9b7a-908904c3c0b2 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_5acb8f@sahayak.edu | text='Compute horizontal range for a projectile thrown at 30 degre'
+question id=3d223e4b-33b2-4cb1-87aa-f894a24462ad | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_5acb8f@sahayak.edu | text='Solve for tension in a pulley string holding 4 kg and 6 kg m'
+question id=62487637-dbd7-44ea-883e-385955135306 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=medium | by=teacher_5acb8f@sahayak.edu | text='Derive impulse momentum relation for variable force collisio'
+question id=2b2fb704-c202-4fb0-af42-1e5ba10b10dc | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_5acb8f@sahayak.edu | text='Calculate work done by friction along a rough inclined plane'
+question id=a53ea51a-0596-43ec-97a8-eef693060b3d | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=hard | by=teacher_5acb8f@sahayak.edu | text='Evaluate rotational kinetic energy of a rolling solid cylind'
+question id=0a28a7e3-87a4-4286-8192-fcfc5bc034b6 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_b76ffa@sahayak.edu | text='Define translational inertia with one example (736ffb-e1).'
+question id=8dab7547-b8f8-486b-a0c1-2356aabd38d6 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=medium | by=teacher_b76ffa@sahayak.edu | text='Apply Newton second law to determine string tension between '
+question id=5c585bf8-029c-4940-8053-cf43c516f3cc | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_b76ffa@sahayak.edu | text='State Newton first law of motion (736ffb-e2).'
+question id=285908b0-073f-4b57-a1fe-3be2f2110551 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_b76ffa@sahayak.edu | text='Define linear momentum and its SI unit (736ffb-e3).'
+question id=3e929caa-e045-4bfb-9df6-a67cdc87c35c | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_b76ffa@sahayak.edu | text='List two conservative forces in nature (736ffb-e4).'
+question id=ca777de0-6d23-4c5b-aa77-c0e4b80b8959 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_b76ffa@sahayak.edu | text='Compute the work done by variable force F(x)=3x^2 N from x=1'
+question id=e2ba31ef-611a-4325-9dd1-18ce6ef0f592 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=easy | by=teacher_b76ffa@sahayak.edu | text='Calculate kinetic energy change when a 10 kg mass accelerate'
+question id=52c90c3f-c6f1-4e13-9ce0-223d23840507 | src='sample_mechanics.pdf' | unit='Mechanics' | status=approved | marks=2 | diff=medium | by=teacher_b76ffa@sahayak.edu | text='Critique the limits of elastic collision assumptions in real'
+question id=2c78c319-f424-4926-b098-ff5070d7fda2 | src='fix_bank_5a8de0.pdf' | unit='1' | status=approved | marks=2 | diff=medium | by=adm_fix_5a8de0@sahayak.edu | text='Calculate acoustic attenuation across titanium-water boundar'
+question id=393e2c46-8f5e-4719-846a-54b67222c06d | src='fix_bank_5a8de0.pdf' | unit='1' | status=approved | marks=2 | diff=easy | by=adm_fix_5a8de0@sahayak.edu | text='Define piezoelectric resonance frequency in quartz crystals '
+question id=4ff0195a-54da-41d4-90f7-93e0f57874c3 | src='fix_bank_5a8de0.pdf' | unit='1' | status=approved | marks=2 | diff=medium | by=adm_fix_5a8de0@sahayak.edu | text='Derive coupled oscillator normal mode frequencies for unequa'
+question id=678f8b91-57d8-4c12-87c8-67b801d71662 | src='fix_bank_5a8de0.pdf' | unit='1' | status=approved | marks=2 | diff=hard | by=adm_fix_5a8de0@sahayak.edu | text='Analyze thermodynamic entropy generation in irreversible Car'
+question id=4396cd5e-2b88-4b75-880a-2b9ade8e1ee4 | src='fix_bank_5a8de0.pdf' | unit='1' | status=approved | marks=2 | diff=medium | by=adm_fix_5a8de0@sahayak.edu | text='Evaluate Bragg diffraction peak shifts under uniaxial lattic'
+syllabus_units total=2
+unit id=5e12a9b2-669e-459e-91af-4c42174104ed | class='Class 12' | subject='Physics' | title='Mechanics'
+unit id=9be3e7b5-1fe9-471f-a3a9-819af335875a | class='Class 12' | subject='Quantum Optics' | title='1'
+
+=== GENERATED PDF FILES IN WORKSPACE / SCRATCH / PUBLIC ===
+pdf: C:\Users\Lakshya Singh\.gemini\antigravity\brain\0418316d-0f76-4571-8f68-c86fcf763b11\scratch\fix_bank_056c82.pdf (1767 bytes)
+pdf: C:\Users\Lakshya Singh\.gemini\antigravity\brain\0418316d-0f76-4571-8f68-c86fcf763b11\scratch\fix_bank_5a8de0.pdf (1767 bytes)
+pdf: C:\Users\Lakshya Singh\.gemini\antigravity\brain\0418316d-0f76-4571-8f68-c86fcf763b11\scratch\fix_bank_82dd35.pdf (1767 bytes)
+pdf: C:\Users\Lakshya Singh\.gemini\antigravity\brain\0418316d-0f76-4571-8f68-c86fcf763b11\scratch\fix_bank_9d44dd.pdf (1767 bytes)
+pdf: C:\Users\Lakshya Singh\.gemini\antigravity\brain\0418316d-0f76-4571-8f68-c86fcf763b11\scratch\fix_bank_b813f4.pdf (1767 bytes)
+pdf: C:\Users\Lakshya Singh\.gemini\antigravity\brain\0418316d-0f76-4571-8f68-c86fcf763b11\scratch\sample_mechanics.pdf (2264 bytes)
