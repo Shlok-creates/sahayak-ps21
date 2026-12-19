@@ -28,7 +28,11 @@ export class ApiError extends Error {
   }
 }
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000').replace(/\/+$/, '')
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  ''
+).replace(/\/+$/, '')
 
 // Tokens are kept strictly in memory (never localStorage or cookies); page reload signs out.
 let accessToken: string | null = null
