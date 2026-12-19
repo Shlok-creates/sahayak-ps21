@@ -79,6 +79,69 @@ def _split_narrative_sentences(text: str, max_chars: int = 300) -> list[str]:
     return chunks
 
 
+def _table_rows_to_children(
+    rows: list[list[str]],
+    *,
+    treat_rows_as_questions: bool,
+) -> list[ChildChunkSpec]:
+    """Convert extracted table rows into child chunks, parsing question/marks/Bloom columns when applicable."""
+    non_empty_rows = [r for r in rows if any(c.strip() for c in r)]
+    if not non_empty_rows:
+        return []
+
+    if treat_rows_as_questions and len(non_empty_rows) >= 2:
+        headers = [re.sub(r"\s+", " ", c.strip().lower().rstrip(".:")) for c in non_empty_rows[0]]
+        q_idx = next(
+            (idx for idx, h in enumerate(headers) if h in {"question", "question_text", "questions", "text"}),
+            None,
+        )
+        marks_idx = next(
+            (idx for idx, h in enumerate(headers) if h in {"marks", "mark", "points"}),
+            None,
+        )
+        bloom_idx = next(
+            (idx for idx, h in enumerate(headers) if "bloom" in h),
+            None,
+        )
+        if q_idx is not None or marks_idx is not None:
+            out: list[ChildChunkSpec] = []
+            for row in non_empty_rows[1:]:
+                if q_idx is not None and q_idx < len(row):
+                    raw_q = re.sub(r"\s+", " ", row[q_idx]).strip()
+                else:
+                    raw_q = " | ".join(re.sub(r"\s+", " ", c).strip() for c in row if c.strip())
+                if not raw_q:
+                    continue
+                parsed_marks: int | None = None
+                if marks_idx is not None and marks_idx < len(row):
+                    m_match = re.search(r"\d+", row[marks_idx])
+                    if m_match:
+                        parsed_marks = int(m_match.group(0))
+                parsed_bloom: str | None = None
+                if bloom_idx is not None and bloom_idx < len(row):
+                    b_val = re.sub(r"\s+", " ", row[bloom_idx]).strip().lower()
+                    if b_val:
+                        parsed_bloom = b_val
+                out.append(
+                    ChildChunkSpec(
+                        text=raw_q,
+                        marks=parsed_marks,
+                        bloom_level=parsed_bloom,
+                        is_question=True,
+                    )
+                )
+            if out:
+                return out
+
+    return [
+        ChildChunkSpec(
+            text=" | ".join(re.sub(r"\s+", " ", cell).strip() for cell in row if cell.strip()),
+            is_question=treat_rows_as_questions,
+        )
+        for row in non_empty_rows
+    ]
+
+
 def chunk_blocks(
     blocks: list[ParsedBlock],
     *,
@@ -143,11 +206,10 @@ def chunk_blocks(
                 current_lines.clear()
             else:
                 _flush_current()
-            table_children = [
-                ChildChunkSpec(text=" | ".join(cell for cell in row if cell).strip())
-                for row in block.rows
-                if any(c.strip() for c in row)
-            ]
+            table_children = _table_rows_to_children(
+                block.rows,
+                treat_rows_as_questions=treat_rows_as_questions,
+            )
             if not table_children and block.text.strip():
                 table_children = [ChildChunkSpec(text=block.text.strip())]
             full_table_text = (

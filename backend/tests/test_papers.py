@@ -18,6 +18,8 @@ from app.export.pdf_export import WATERMARK_TEXT, compute_sha256, verify_hmac
 from app.main import app
 from app.models import (
     AuditLog,
+    Course,
+    Division,
     ExportedPaperHash,
     PaperExportType,
     Question,
@@ -479,3 +481,148 @@ def test_enter_security_mode_without_pin(isolated_db) -> None:
             headers={**_auth_hdr(super_admin), "X-Security-Token": sec_tok},
         )
         assert alerts_r.status_code == 200
+
+
+def test_blueprint_15_question_cybersecurity_pdf_table_90_marks(
+    monkeypatch, caplog, isolated_db
+) -> None:
+    """15-question Cybersecurity PDF table (Easy 14, Medium 30, Hard 46) uploads with exact marks and generates 90-mark blueprint."""
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import letter
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Table, TableStyle
+    from reportlab.lib.styles import getSampleStyleSheet
+
+    admin = User(
+        username=f"cyber_adm_{uuid.uuid4().hex[:8]}",
+        password_hash=hash_secret("AdminPass!1"),
+        login_code_hash=hash_secret("AdminCode!1"),
+        role=UserRole.ADMIN,
+        institution_name="Sahayak Test College",
+    )
+    isolated_db.add(admin)
+    isolated_db.flush()
+
+    course = isolated_db.scalar(select(Course).where(Course.name == "B.Sc. Cybersecurity"))
+    if course is None:
+        course = Course(name="B.Sc. Cybersecurity")
+        isolated_db.add(course)
+        isolated_db.flush()
+    division = isolated_db.scalar(select(Division).where(Division.name == "A"))
+    if division is None:
+        division = Division(name="A")
+        isolated_db.add(division)
+        isolated_db.flush()
+
+    sample_rows = [
+        ["No.", "Question", "Marks", "Difficulty", "Bloom's"],
+        ["Q1", "Define confidentiality, integrity and availability, and give one example of each.", "4", "Easy", "Remember"],
+        ["Q2", "What is a computer virus? Name two other types of malware.", "2", "Easy", "Remember"],
+        ["Q3", "What is phishing?", "2", "Easy", "Remember"],
+        ["Q4", "State two differences between a threat and a vulnerability.", "4", "Easy", "Understand"],
+        ["Q5", "What is the main purpose of a firewall?", "2", "Easy", "Understand"],
+        ["Q6", "Explain the difference between symmetric and asymmetric encryption.", "6", "Medium", "Understand"],
+        ["Q7", "Describe the typical stages of a social engineering attack.", "6", "Medium", "Understand"],
+        ["Q8", "Explain the principle of least privilege with a practical example.", "6", "Medium", "Apply"],
+        ["Q9", "Compare an intrusion detection system with an intrusion prevention system.", "6", "Medium", "Apply"],
+        ["Q10", "Explain how a cryptographic hash function supports integrity checking.", "6", "Medium", "Understand"],
+        ["Q11", "Analyse why a strong password policy alone cannot prevent credential theft.", "8", "Hard", "Analyze"],
+        ["Q12", "Evaluate the trade-offs of full-disk encryption on company laptops.", "8", "Hard", "Evaluate"],
+        ["Q13", "Design a layered defence plan for a small office network with 30 users.", "10", "Hard", "Create"],
+        ["Q14", "Evaluate the security risks of public Wi-Fi and recommend safeguards.", "10", "Hard", "Evaluate"],
+        ["Q15", "Describe the incident response lifecycle and justify the order of its phases.", "10", "Hard", "Analyze"],
+    ]
+
+    pdf_buf = io.BytesIO()
+    doc = SimpleDocTemplate(pdf_buf, pagesize=letter)
+    styles = getSampleStyleSheet()
+    tbl = Table(sample_rows)
+    tbl.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.black)]))
+    doc.build([Paragraph("Sample Question Bank - Fundamentals of Cyber Security (Unit 1):", styles["Normal"]), tbl])
+
+    monkeypatch.setattr(
+        "app.pipeline.routes.embed_texts",
+        lambda texts: [[1.0 if j == (idx % 384) else 0.0 for j in range(384)] for idx in range(len(texts))],
+    )
+    monkeypatch.setattr(
+        "app.pipeline.tagging.run_harness_task",
+        lambda **kw: (kw["schema_model"].model_validate(kw["rule_fallback"]()), "rule"),
+    )
+
+    adm_hdr = _auth_hdr(admin)
+    subject_tag = f"CyberSec_{uuid.uuid4().hex[:6]}"
+    with TestClient(app) as client:
+        up = client.post(
+            "/upload",
+            headers=adm_hdr,
+            data={
+                "kind": "question_bank",
+                "class_name": "B.Sc. Cybersecurity (FY)",
+                "subject": subject_tag,
+                "unit_title": "1",
+                "course_id": str(course.id),
+                "year_level": "FY",
+                "division_id": str(division.id),
+            },
+            files={"file": ("cyber_unit_1.pdf", pdf_buf.getvalue(), "application/pdf")},
+        )
+        assert up.status_code == 201, up.text
+        up_json = up.json()
+        assert up_json["questions_created"] == 15, up_json
+
+        unit_row = isolated_db.scalar(
+            select(SyllabusUnit).where(
+                SyllabusUnit.class_name == "B.Sc. Cybersecurity (FY)",
+                SyllabusUnit.subject == subject_tag,
+                SyllabusUnit.unit_title == "1",
+            )
+        )
+        assert unit_row is not None
+        q_rows = isolated_db.scalars(select(Question).where(Question.unit_id == unit_row.id)).all()
+        assert len(q_rows) == 15
+        assert sum(q.marks for q in q_rows) == 90
+
+        for q in q_rows:
+            app_resp = client.post(f"/questions/{q.id}/approve", headers=adm_hdr)
+            assert app_resp.status_code == 200
+
+        bp = client.post(
+            "/papers/blueprint",
+            headers=adm_hdr,
+            json={
+                "title": "FY Cyber Unit 1 Exam",
+                "class_name": "B.Sc. Cybersecurity (FY)",
+                "subject": subject_tag,
+                "course_id": course.id,
+                "year_level": "FY",
+                "class_id": None,
+                "division_id": division.id,
+                "unit_numbers": ["1"],
+                "total_marks": 90,
+                "sets": 1,
+                "difficulty": {"easy": 15, "medium": 33, "hard": 52},
+            },
+        )
+        assert bp.status_code == 201, bp.text
+        bp_json = bp.json()
+        assert bp_json["per_set_totals"] == {"A": 90}
+        assert bp_json["quality_card"]["marks_total"]["matches_target"] is True
+
+        caplog.clear()
+        bp_fail = client.post(
+            "/papers/blueprint",
+            headers=adm_hdr,
+            json={
+                "title": "Too Big Cyber Exam",
+                "class_name": "B.Sc. Cybersecurity (FY)",
+                "subject": subject_tag,
+                "course_id": course.id,
+                "year_level": "FY",
+                "division_id": division.id,
+                "unit_numbers": ["1"],
+                "total_marks": 300,
+                "sets": 1,
+                "difficulty": {"easy": 15, "medium": 33, "hard": 52},
+            },
+        )
+        assert bp_fail.status_code == 422
+        assert "counts_by_difficulty=" in caplog.text

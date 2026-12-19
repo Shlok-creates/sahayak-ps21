@@ -203,7 +203,9 @@ def _parse_pdf(raw_bytes: bytes) -> tuple[list[ParsedBlock], list[str], int]:
 
     with pdfplumber.open(io.BytesIO(raw_bytes)) as pdf:
         for page in pdf.pages:
-            tables = page.extract_tables() or []
+            found_tables = page.find_tables() or []
+            table_bboxes = [t.bbox for t in found_tables]
+            tables = [t.extract() for t in found_tables] or (page.extract_tables() or [])
             table_cell_texts: set[str] = set()
             for table in tables:
                 cleaned_rows: list[list[str]] = []
@@ -220,7 +222,17 @@ def _parse_pdf(raw_bytes: bytes) -> tuple[list[ParsedBlock], list[str], int]:
                     blocks.append(ParsedBlock(block_type="table", text=table_text, rows=cleaned_rows))
                     row_count += len(cleaned_rows)
 
-            page_text = page.extract_text() or ""
+            if table_bboxes:
+                outside_page = page.filter(
+                    lambda obj, bboxes=table_bboxes: not any(
+                        b[0] <= (obj.get("x0", 0) + obj.get("x1", 0)) / 2 <= b[2]
+                        and b[1] <= (obj.get("top", 0) + obj.get("bottom", 0)) / 2 <= b[3]
+                        for b in bboxes
+                    )
+                )
+                page_text = outside_page.extract_text() or ""
+            else:
+                page_text = page.extract_text() or ""
             for line in page_text.splitlines():
                 stripped = line.strip()
                 if not stripped:

@@ -218,7 +218,10 @@ def create_blueprint(
             if payload.class_id is not None and school_class is not None:
                 unit_stmt = unit_stmt.where(func.lower(SyllabusUnit.class_name) == school_class.name.lower())
             elif payload.course_id is not None and course is not None:
-                unit_stmt = unit_stmt.where(func.lower(SyllabusUnit.class_name) == course.name.lower())
+                course_class_names = [course.name.lower()]
+                if cleaned_year:
+                    course_class_names.append(f"{course.name} ({cleaned_year})".lower())
+                unit_stmt = unit_stmt.where(func.lower(SyllabusUnit.class_name).in_(course_class_names))
             matched_ids = db.scalars(unit_stmt).all()
             if not matched_ids:
                 # Fall back to matching unit number across any syllabus unit when subject/class strings differ

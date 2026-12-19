@@ -1,6 +1,7 @@
 """Exam paper blueprint solver (PuLP CBC primary + greedy fallback) and quality card."""
 
 from dataclasses import dataclass
+import logging
 import time
 import uuid
 
@@ -8,6 +9,8 @@ import pulp
 
 from app.config import get_settings
 from app.models import Question, QuestionStatus
+
+logger = logging.getLogger(__name__)
 
 
 class InsufficientCandidatesError(Exception):
@@ -38,6 +41,32 @@ def _band_bounds(total_marks: int, target_pct: int) -> tuple[float, float]:
     return low, high
 
 
+def _log_insufficient_candidates(
+    candidates: list[Question],
+    *,
+    total_marks: int,
+    num_sets: int,
+    difficulty_targets: dict[str, int],
+    reason: str,
+) -> None:
+    counts_by_band = {"easy": 0, "medium": 0, "hard": 0}
+    marks_by_band = {"easy": 0, "medium": 0, "hard": 0}
+    for q in candidates:
+        band = q.difficulty.value
+        counts_by_band[band] += 1
+        marks_by_band[band] += q.marks
+    logger.warning(
+        "Insufficient candidates for blueprint (%s): total_candidates=%d counts_by_difficulty=%s marks_by_difficulty=%s target_marks=%d sets=%d target_pct=%s",
+        reason,
+        len(candidates),
+        counts_by_band,
+        marks_by_band,
+        total_marks,
+        num_sets,
+        difficulty_targets,
+    )
+
+
 def _check_basic_sufficiency(
     candidates: list[Question],
     total_marks: int,
@@ -56,6 +85,13 @@ def _check_basic_sufficiency(
 
     missing_total = max(0, total_marks - avail_total)
     if missing_total > 0 or missing_by_band:
+        _log_insufficient_candidates(
+            candidates,
+            total_marks=total_marks,
+            num_sets=1,
+            difficulty_targets=difficulty_targets,
+            reason="basic_sufficiency",
+        )
         raise InsufficientCandidatesError(
             missing_marks=missing_total,
             missing_difficulty=missing_by_band,
@@ -354,6 +390,13 @@ def solve_paper_blueprint(
                 if avail_by_band[band] < ((pct - 5) / 100.0) * total_marks
             }
             missing_m = max(0, total_marks * num_sets - sum(q.marks for q in candidates))
+            _log_insufficient_candidates(
+                candidates,
+                total_marks=total_marks,
+                num_sets=num_sets,
+                difficulty_targets=difficulty_targets,
+                reason="solver_no_feasible_set",
+            )
             raise InsufficientCandidatesError(
                 missing_marks=missing_m,
                 missing_difficulty=missing_diff,
